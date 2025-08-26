@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">{{ title }}</h5>
+        <form method="post">
+          {{ form.hidden_tag() }}
+          <div class="row g-3">
+            <div class="col-md-8">
+              <label class="form-label">{{ form.titulo.label }}</label>
+              {{ form.titulo(class="form-control", placeholder="Ex.: Vídeo X, Artigo Y...") }}
+              {% for e in form.titulo.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">{{ form.site.label }}</label>
+              {{ form.site(class="form-control", placeholder="YouTube, NYTimes, ...") }}
+            </div>
+
+            <div class="col-md-8">
+              <label class="form-label">{{ form.url.label }}</label>
+              {{ form.url(class="form-control", placeholder="https://...") }}
+              {% for e in form.url.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">{{ form.duracao.label }}</label>
+              {{ form.duracao(class="form-control", placeholder="12min, 1h30...") }}
+            </div>
+
+            <div class="col-md-12">
+              <label class="form-label">{{ form.sobre.label }}</label>
+              {{ form.sobre(class="form-control", placeholder="Breve descrição") }}
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">{{ form.data_visualizacao.label }}</label>
+              {{ form.data_visualizacao(class="form-control", placeholder="DD/MM/AAAA") }}
+              {% for e in form.data_visualizacao.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">{{ form.status.label }}</label>
+              {{ form.status(class="form-select") }}
+            </div>
+            <div class="col-md-12">
+              <label class="form-label">{{ form.notas.label }}</label>
+              {{ form.notas(class="form-control", rows=5, placeholder="Anotações pessoais...") }}
+            </div>
+          </div>
+          <div class="mt-4 d-flex gap-2">
+            <button class="btn btn-primary"><i class="bi bi-check2-circle"></i> {{ form.submit.label.text }}</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('links.list_links') }}">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

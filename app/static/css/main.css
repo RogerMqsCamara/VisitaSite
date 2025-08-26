@@ -1,0 +1,9 @@
+:root{
+  --radius: 1rem;
+}
+.card{ border-radius: var(--radius); }
+.btn, .form-control, .form-select{ border-radius: .8rem; }
+.flash-stack > .alert + .alert{ margin-top: .5rem; }
+
+/* Dark mode body helper (Bootstrap will use data-bs-theme attr) */
+body[data-theme="dark"] { }
